@@ -40,6 +40,9 @@ async function getJson<T>(url: string, errorMessage: string, signal?: AbortSigna
     if (timedOut) {
       throw new Error(`${errorMessage} (เซิร์ฟเวอร์ตอบช้าเกิน ${REQUEST_TIMEOUT_MS / 1000} วินาที)`)
     }
+    if (err instanceof TypeError) {
+      throw new Error(`${errorMessage} (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต)`)
+    }
     throw err
   } finally {
     clearTimeout(timer)
