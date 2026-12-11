@@ -2,7 +2,7 @@ import type { Book, BookListParams, GutendexResponse } from '../types/book'
 
 export const API_BASE = 'https://gutendex.com/books'
 
-const REQUEST_TIMEOUT_MS = 15000
+const REQUEST_TIMEOUT_MS = 4000
 
 export class ApiError extends Error {
   status: number
